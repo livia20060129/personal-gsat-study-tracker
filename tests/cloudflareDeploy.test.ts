@@ -8,14 +8,16 @@ test('Cloudflare deploy uses a committed static-assets configuration', () => {
   const config = JSON.parse(readFileSync(new URL('wrangler.jsonc', projectUrl), 'utf8')) as {
     name?: string;
     main?: string;
-    assets?: { directory?: string; binding?: string; not_found_handling?: string };
+    assets?: { directory?: string; binding?: string; not_found_handling?: string; html_handling?: string };
   };
 
   assert.equal(config.name, 'gsat-study-tracker');
   assert.equal(config.main, undefined);
   assert.equal(config.assets?.directory, './dist');
   assert.equal(config.assets?.binding, undefined);
-  assert.equal(config.assets?.not_found_handling, 'single-page-application');
+  assert.equal(config.assets?.not_found_handling, '404-page');
+  assert.equal(config.assets?.html_handling, 'auto-trailing-slash');
+  assert.match(readFileSync(new URL('public/404.html', projectUrl), 'utf8'), /name="robots" content="noindex,follow"/);
 });
 
 test('Cloudflare tooling and runtime are pinned for reproducible builds', () => {

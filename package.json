@@ -1,7 +1,7 @@
 {
   "name": "gsat-study-tracker-v171",
   "private": true,
-  "version": "171.6.200",
+  "version": "171.6.201",
   "type": "module",
   "scripts": {
     "dev": "vite --configLoader runner",
@@ -24,6 +24,7 @@
     "test:native": "npm run build:native && playwright test --config playwright.native.config.ts",
     "native:icons": "node --experimental-strip-types scripts/generateNativeIcons.ts",
     "check:app": "node --experimental-strip-types scripts/checkAppRelease.ts",
+    "check:search:live": "node --experimental-strip-types scripts/checkSearchHosting.ts",
     "check:app:live": "node --experimental-strip-types scripts/checkLiveAppRelease.ts",
     "benchmark:runtime": "node --experimental-strip-types scripts/benchmark_runtime.ts"
   },
